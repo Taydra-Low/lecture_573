@@ -1,0 +1,12 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets: never commit
+.env
+*.token
+*_key.txt
+
+# Personal Claude settings
+.claude/settings.local.json
