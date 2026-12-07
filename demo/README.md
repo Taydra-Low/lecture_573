@@ -1,5 +1,8 @@
 # Live demo: one project, start to finish (about 23 min)
 
+> **For the 12-07 lecture the demo uses Arctic sea ice only, with prefilled files: follow
+> [`sea_ice/README.md`](sea_ice/README.md).** The A–E version below is kept as a backup.
+
 The class votes on a topic and answers the questions; Claude Code does the work on screen. The steps
 follow the workflow slides: set up → state the goal → verify → plan → build + test → check → record +
 hand off.
@@ -36,33 +39,41 @@ two hooks (SessionStart loads notes + TODO; Stop asks Claude to update the TODO)
 Show of hands on the "Live demo: together" slide:
 A air temperature · B Keeling curve · C ENSO · D Arctic sea ice · E T–S diagram.
 
-### 4. Fill in CLAUDE.md together (4 min)
+### 4. Claude drafts CLAUDE.md, the class checks it (5 min)
 
-Ask the class one question per category and type their answers (the topic table below has the goal,
-data and checks). Then:
+Claude drafts everything, including the goal, from the topic and the data:
 
 ```text
-Fill in CLAUDE.md for this project. Keep the General rules as they are. Under each category,
-add these rules as short bullets and delete categories we don't need:
-- Project: {goal in one sentence}
-- Data + paths: raw data is {path} (read-only); output goes in figures/
-- Environment: use the conda env at /glade/work/taydral/conda-envs/main (python by full path)
-- Analysis + code: xarray / pandas; {units}; one script in src/
-- Checks: {what should be true}
+We picked topic: {topic name, e.g. Arctic sea ice}. Data is in
+/glade/work/taydral/lecture/demo_data/{folder}/.
+Draft the categories in CLAUDE.md for this project. Keep the General rules as they are.
+- Project: propose a one-sentence science question this data can answer in a short analysis.
+- Data + paths, Analysis + code, Checks: look at the data files (read-only) and propose rules.
+  Mark every bullet you inferred with (draft) so we can check it.
+- Environment: use the conda env at /glade/work/taydral/conda-envs/main (python by full path).
+- Delete Literature; keep the rest short.
 Show me the diff before saving.
 ```
 
-Say: "Every rule here is one I'd otherwise have to repeat every session."
+Ask: "Is that the question we want answered? Which (draft) bullets would you keep? What's
+missing?" If its goal differs from the one in the topic table, either is fine, but use the
+table's goal if you want the check values to apply. Make their edits (one more prompt or
+type them), then save. Compare its Checks with the check values in the table below.
+
+Say: "Every rule here is one I'd otherwise have to repeat every session. Claude drafts, I check."
 
 ### 5. New conversation: the hook runs (1 min)
 
 Start a **new conversation** in the Claude panel. The SessionStart hook prints the newest notes and
 the TODO. Say: "I didn't ask for that. It runs on its own every session."
 
-### 6. State the goal, check the data first (2 min)
+### 6. State the goal, check the data first (1 min)
+
+Claude already looked at the data in step 4, so keep this short: the point is that the new
+conversation picks it up from CLAUDE.md.
 
 ```text
-Goal: {one sentence for the topic, from the table below}.
+Goal: the one in CLAUDE.md.
 Don't plan yet. First list the files, variables, units and time range you find in the data
 folder, and anything that looks odd. Show where each answer came from.
 ```
